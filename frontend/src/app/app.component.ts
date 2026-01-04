@@ -36,11 +36,11 @@ interface NavLinks {
 })
 export class AppComponent implements OnInit {
   public appPages: NavLinks[] = [
-    { title: 'Map', url: '/map', icon: 'map' },
-    { title: 'Properties', url: '/properties', icon: 'home' },
-    { title: 'Enquiries', url: '/enquiries', icon: 'reader' },
-    { title: 'Mortgage Calc', url: '/mortgage-calc', icon: 'calculator' },
-    { title: 'Settings', url: '/settings', icon: 'cog' },
+    { title: 'الخريطة', url: '/map', icon: 'map' },
+    { title: 'العقارات', url: '/properties', icon: 'home' },
+    { title: 'الاستفسارات', url: '/enquiries', icon: 'reader' },
+    { title: 'حاسبة الرهن', url: '/mortgage-calc', icon: 'calculator' },
+    { title: 'الإعدادات', url: '/settings', icon: 'cog' },
   ];
 
   public unreadEnquiries = toSignal(
@@ -60,16 +60,16 @@ export class AppComponent implements OnInit {
   public user = signal<UserDetails>(undefined);
   public appLowerPages = computed<NavLinks[]>(() => {
     const pages =  [
-      { title: 'About', url: '/about', icon: 'help-circle' },
+      { title: 'حول', url: '/about', icon: 'help-circle' },
     ]
     if(this.user()) {
       return [...pages,
-        { title: 'Account', url: '/user/account', icon: 'person'}
+        { title: 'الحساب', url: '/user/account', icon: 'person'}
       ];
     }
     return [...pages,
-      { title: 'Register', url: '/user/register', icon: 'create' },
-      { title: 'Sign In', url: '/user/signin', icon: 'log-in' },
+      { title: 'تسجيل', url: '/user/register', icon: 'create' },
+      { title: 'تسجيل الدخول', url: '/user/signin', icon: 'log-in' },
     ];
   });
 
@@ -130,17 +130,17 @@ export class AppComponent implements OnInit {
   public async signOut(): Promise<void> {
     const alert = await this.alertController.create({
       cssClass: 'my-custom-class',
-      header: 'Are you sure?',
-      message: 'You will be Signed out!!!',
+      header: 'هل أنت متأكد؟',
+      message: 'سيتم تسجيل خروجك!!!',
       buttons: [
         {
-          text: 'Cancel',
+          text: 'إلغاء',
           role: 'cancel',
           cssClass: 'secondary',
           handler: () => { },
         },
         {
-          text: 'Sign out',
+          text: 'تسجيل الخروج',
           cssClass: 'danger',
           handler: async () => {
             await this.userService.signOut();
@@ -172,7 +172,7 @@ export class AppComponent implements OnInit {
 
   private async showSignedOutToast(): Promise<void> {
     const toast = await this.toastController.create({
-      message: 'Success, you have signed out.',
+      message: 'نجح، تم تسجيل خروجك.',
       color: 'success',
       duration: 3000,
     });
