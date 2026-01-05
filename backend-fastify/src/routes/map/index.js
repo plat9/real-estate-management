@@ -4,9 +4,7 @@ import { getMapData } from "../../controllers/map/index.js";
  * Map routes plugin
  * @param {import("fastify").FastifyInstance} fastify
  * @param {Object} opts
- * @param {Function} done
  */
-export const mapRoutes = function (fastify, opts, done) {
+export async function mapRoutes(fastify, opts) {
   fastify.get("/", getMapData);
-  done();
-};
+}
