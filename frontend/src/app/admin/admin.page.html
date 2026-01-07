@@ -1,0 +1,180 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>لوحة التحكم - إضافة عقار</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="admin-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>إضافة عقار جديد</ion-card-title>
+        <ion-card-subtitle>املأ المعلومات التالية لإضافة عقار</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Basic Info Section -->
+          <div class="form-section">
+            <h3>المعلومات الأساسية</h3>
+            
+            <ion-item>
+              <ion-label position="floating">اسم العقار *</ion-label>
+              <ion-input formControlName="name" type="text" placeholder="مثال: فيلا الفرقان"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="floating">العنوان *</ion-label>
+              <ion-input formControlName="address" type="text" placeholder="مثال: شارع بغداد، الفلوجة"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="floating">الوصف *</ion-label>
+              <ion-textarea formControlName="description" rows="4" placeholder="وصف تفصيلي للعقار..."></ion-textarea>
+            </ion-item>
+          </div>
+
+          <!-- Property Type Section -->
+          <div class="form-section">
+            <h3>نوع العقار</h3>
+            
+            <ion-item>
+              <ion-label>النوع *</ion-label>
+              <ion-select formControlName="type" interface="popover">
+                <ion-select-option value="residential">سكني</ion-select-option>
+                <ion-select-option value="commercial">تجاري</ion-select-option>
+                <ion-select-option value="industrial">صناعي</ion-select-option>
+                <ion-select-option value="land">أرض</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>نوع المعاملة *</ion-label>
+              <ion-select formControlName="transactionType" interface="popover">
+                <ion-select-option value="sale">بيع</ion-select-option>
+                <ion-select-option value="rent">إيجار</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+
+          <!-- Price Section -->
+          <div class="form-section">
+            <h3>السعر</h3>
+            
+            <ion-item>
+              <ion-label position="floating">السعر *</ion-label>
+              <ion-input formControlName="price" type="number" placeholder="0"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>العملة *</ion-label>
+              <ion-select formControlName="currency" interface="popover">
+                <ion-select-option value="USD">دولار أمريكي (USD)</ion-select-option>
+                <ion-select-option value="IQD">دينار عراقي (IQD)</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item *ngIf="propertyForm.get('transactionType')?.value === 'rent'">
+              <ion-label>تكرار الدفع</ion-label>
+              <ion-select formControlName="paymentFrequency" interface="popover">
+                <ion-select-option value="daily">يومي</ion-select-option>
+                <ion-select-option value="weekly">أسبوعي</ion-select-option>
+                <ion-select-option value="bi-weekly">كل أسبوعين</ion-select-option>
+                <ion-select-option value="monthly">شهري</ion-select-option>
+                <ion-select-option value="quarterly">ربع سنوي</ion-select-option>
+                <ion-select-option value="yearly">سنوي</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+
+          <!-- Location Section -->
+          <div class="form-section">
+            <h3>الموقع</h3>
+            
+            <ion-item>
+              <ion-label position="floating">خط العرض (Latitude) *</ion-label>
+              <ion-input formControlName="lat" type="number" step="any" placeholder="33.3489"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="floating">خط الطول (Longitude) *</ion-label>
+              <ion-input formControlName="lng" type="number" step="any" placeholder="43.7839"></ion-input>
+            </ion-item>
+            
+            <ion-note class="ion-padding-start">
+              يمكنك الحصول على الإحداثيات من خرائط Google
+            </ion-note>
+          </div>
+
+          <!-- Contact Section -->
+          <div class="form-section">
+            <h3>معلومات الاتصال</h3>
+            
+            <ion-item>
+              <ion-label position="floating">رقم الهاتف *</ion-label>
+              <ion-input formControlName="contactNumber" type="tel" placeholder="+964 xxx xxx xxxx"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="floating">البريد الإلكتروني *</ion-label>
+              <ion-input formControlName="contactEmail" type="email" placeholder="example@email.com"></ion-input>
+            </ion-item>
+          </div>
+
+          <!-- Features Section -->
+          <div class="form-section">
+            <h3>المميزات</h3>
+            
+            <ion-item>
+              <ion-label position="floating">المميزات (مفصولة بفواصل)</ion-label>
+              <ion-textarea formControlName="features" rows="3" 
+                placeholder="مثال: موقف سيارات, حديقة, ٣ غرف نوم, ٢ حمام"></ion-textarea>
+            </ion-item>
+          </div>
+
+          <!-- Images Section -->
+          <div class="form-section">
+            <h3>الصور</h3>
+            
+            <ion-item>
+              <ion-label position="stacked">اختر صور العقار</ion-label>
+              <input type="file" 
+                     accept="image/*" 
+                     multiple 
+                     (change)="onImageSelect($event)"
+                     class="file-input">
+            </ion-item>
+            
+            <ion-note class="ion-padding-start">
+              يمكنك اختيار عدة صور (حتى 50 ميجابايت لكل صورة)
+            </ion-note>
+            
+            <div *ngIf="selectedImages.length > 0" class="selected-images">
+              <p>الصور المحددة: {{ selectedImages.length }}</p>
+              <ul>
+                <li *ngFor="let img of selectedImages">{{ img.name }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              [disabled]="propertyForm.invalid || isSubmitting()"
+              color="primary">
+              <ion-icon slot="start" name="add-circle"></ion-icon>
+              {{ isSubmitting() ? 'جاري الإضافة...' : 'إضافة العقار' }}
+            </ion-button>
+          </div>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

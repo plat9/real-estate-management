@@ -32,7 +32,7 @@ export class MapLeafletComponent implements AfterViewInit, OnChanges {
     [PropertyType.industrial]: null,
     [PropertyType.land]: null
   };
-  private center = { lat: 8.947416086535465, lng: 125.5451552207221 };
+  private center = { lat: 33.3489, lng: 43.7839 };
   private markers: L.Marker[] = [];
   private pendingMarker = [];
 
@@ -111,8 +111,8 @@ export class MapLeafletComponent implements AfterViewInit, OnChanges {
     }
     this.map = L.map('mapId', {
       center: [this.center.lat, this.center.lng],
-      zoom: 18,
-      minZoom: 16,
+      zoom: 13,
+      minZoom: 10,
       zoomControl: false
     });
     L.control.zoom({

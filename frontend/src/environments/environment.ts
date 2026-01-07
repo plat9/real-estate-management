@@ -5,10 +5,10 @@
 export const environment = {
   production: false,
   api: {
-    server: 'http://localhost:8100/',
+    server: 'http://localhost:8000/',
     mapKey: '',
     googleAuthClientId: '',
-    webSocketUrl: 'ws://localhost:8100/websocket',
+    webSocketUrl: 'ws://localhost:8000/websocket',
   },
   map: {
     // Add the map tiles to show base on theme

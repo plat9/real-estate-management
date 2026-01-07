@@ -1,0 +1,68 @@
+.admin-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.form-section h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--ion-color-primary);
+  padding: 0 16px;
+}
+
+.form-section ion-item {
+  margin-bottom: 1rem;
+}
+
+.file-input {
+  width: 100%;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.selected-images {
+  padding: 16px;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.selected-images ul {
+  margin: 8px 0 0 0;
+  padding: 0 0 0 20px;
+}
+
+.selected-images li {
+  font-size: 0.9rem;
+  color: var(--ion-color-medium);
+}
+
+.form-actions {
+  margin-top: 2rem;
+  padding: 0 16px;
+}
+
+ion-note {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+ion-card {
+  margin: 20px 0;
+}
+
+ion-card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+ion-card-subtitle {
+  margin-top: 8px;
+  opacity: 0.7;
+}

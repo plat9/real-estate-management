@@ -29,17 +29,18 @@ interface NavLinks {
 }
 
 @Component({
-    selector: 'app-root',
-    templateUrl: 'app.component.html',
-    styleUrls: ['app.component.css'],
-    standalone: false
+  selector: 'app-root',
+  templateUrl: 'app.component.html',
+  styleUrls: ['app.component.css'],
+  standalone: false
 })
 export class AppComponent implements OnInit {
   public appPages: NavLinks[] = [
     { title: 'الخريطة', url: '/map', icon: 'map' },
     { title: 'العقارات', url: '/properties', icon: 'home' },
     { title: 'الاستفسارات', url: '/enquiries', icon: 'reader' },
-    { title: 'حاسبة الرهن', url: '/mortgage-calc', icon: 'calculator' },
+    { title: 'حساب القسط الشهري لمصرف الرافدين', url: '/mortgage-calc', icon: 'calculator' },
+    { title: 'لوحة التحكم', url: '/admin', icon: 'shield-checkmark', signIn: true },
     { title: 'الإعدادات', url: '/settings', icon: 'cog' },
   ];
 
@@ -59,17 +60,17 @@ export class AppComponent implements OnInit {
 
   public user = signal<UserDetails>(undefined);
   public appLowerPages = computed<NavLinks[]>(() => {
-    const pages =  [
+    const pages = [
       { title: 'حول', url: '/about', icon: 'help-circle' },
     ]
-    if(this.user()) {
+    if (this.user()) {
       return [...pages,
-        { title: 'الحساب', url: '/user/account', icon: 'person'}
+      { title: 'الحساب', url: '/user/account', icon: 'person' }
       ];
     }
     return [...pages,
-      { title: 'تسجيل', url: '/user/register', icon: 'create' },
-      { title: 'تسجيل الدخول', url: '/user/signin', icon: 'log-in' },
+    { title: 'تسجيل', url: '/user/register', icon: 'create' },
+    { title: 'تسجيل الدخول', url: '/user/signin', icon: 'log-in' },
     ];
   });
 

@@ -21,8 +21,18 @@ dotenv.config();
  */
 export const fastify = await Fastify({ logger: process.env.LOGGER || true });
 
-// We allow Multi Part Form
-fastify.register(FastifyMultipart);
+// We allow Multi Part Form with increased file size limits
+fastify.register(FastifyMultipart, {
+  limits: {
+    fieldNameSize: 100, // Max field name size in bytes
+    fieldSize: 100, // Max field value size in bytes
+    fields: 10, // Max number of non-file fields
+    fileSize: 50 * 1024 * 1024, // 50MB per file
+    files: 10, // Max number of file fields
+    headerPairs: 2000, // Max number of header key=>value pairs
+    parts: 1000 // Max number of parts (fields + files)
+  }
+});
 // We add Secret Key
 fastify.register(FastifyJwt, { secret: process.env.SECRET_KEY || "secret" });
 // We add Salt
@@ -64,14 +74,20 @@ mongoose
   .then(() => {
     const PORT = process.env.PORT || 5000;
     try {
-      fastify.listen(
-        {
+      fastify
+        .listen({
           port: PORT,
-        },
-        () => {
+          host: "0.0.0.0",
+        })
+        .then((address) => {
           console.log("Listening on PORT: " + PORT);
-        }
-      );
+          fastify.log.info(`Server listening at ${address}`);
+        })
+        .catch((error) => {
+          fastify.log.error(error);
+          console.log("ERROR", error);
+          process.exit(1);
+        });
     } catch (error) {
       fastify.log.error(error);
       console.log("ERROR", error);

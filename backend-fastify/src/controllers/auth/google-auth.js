@@ -27,7 +27,7 @@ export const googleAuth = async function (req, res) {
   }
 
   const foundUser = await User.findOne({ user_id: sub });
-  let id = foundUser?.id;
+  let user = foundUser;
   let accessToken = '';
 
   if (!foundUser) {
@@ -36,21 +36,37 @@ export const googleAuth = async function (req, res) {
      *  Google Sign-in for the first time, we create a new user
      */
     console.log("Google Sign-in creating new user...")
+
+    // Check if email is in admin list
+    const adminEmails = process.env.ADMIN_EMAILS ? process.env.ADMIN_EMAILS.split(',').map(e => e.trim().toLowerCase()) : [];
+    const isAdmin = adminEmails.includes(email.toLowerCase());
+
     const newUser = new User({
       user_id: sub,
       fullName,
       email: email.toLowerCase(),
+      role: isAdmin ? "admin" : "user",
     });
-    const user = await newUser.save();
-    id = user.id;
+    user = await newUser.save();
+  } else {
+    // Check if existing user should be admin (in case admin list changed)
+    const adminEmails = process.env.ADMIN_EMAILS ? process.env.ADMIN_EMAILS.split(',').map(e => e.trim().toLowerCase()) : [];
+    const isAdmin = adminEmails.includes(email.toLowerCase());
+
+    if (user.role !== (isAdmin ? "admin" : "user")) {
+      user.role = isAdmin ? "admin" : "user";
+      user = await user.save();
+    }
   }
+
   accessToken = fastify.jwt.sign({ id: sub });
   return res.status(200).send({
     data: {
-      id: foundUser.id,
-      user_id: foundUser.user_id,
-      fullName: foundUser.fullName,
-      email: foundUser.email,
+      id: user.id,
+      user_id: user.user_id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role,
       accessToken,
     }
   });
