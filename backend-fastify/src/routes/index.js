@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { usersRoutes } from "./users/index.js";
 import { authRoutes } from "./auth/index.js";
 import { propertiesRoutes } from "./properties/index.js";
@@ -15,6 +16,19 @@ export const setFastifyRoutes = function (fastify) {
     console.log("GET Request at base '/'");
     res.send(true);
   });
+
+  // Simple DB health check
+  fastify.get("/health/db", (_, res) => {
+    const state = mongoose.connection.readyState;
+    const states = ["disconnected", "connected", "connecting", "disconnecting"];
+    const stateText = states[state] ?? state;
+
+    res.send({
+      connected: state === 1,
+      state: stateText,
+    });
+  });
+
   fastify.register(usersRoutes, { prefix: "/users" });
   fastify.register(authRoutes, { prefix: "/auth" });
   fastify.register(propertiesRoutes, { prefix: "/properties" });
